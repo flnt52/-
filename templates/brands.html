@@ -1,0 +1,10 @@
+<h2>Марки автомобилей</h2>
+<p>Справочник марок, которые можно выбирать при добавлении автомобиля.</p>
+$error
+<table><thead><tr><th>№</th><th>Название</th></tr></thead><tbody>$rows</tbody></table>
+<h3>Добавить марку</h3>
+<form method="post" action="/brands" class="search">
+    <label for="name">Название:</label>
+    <input id="name" name="name" maxlength="100" required>
+    <button type="submit">Добавить</button>
+</form>

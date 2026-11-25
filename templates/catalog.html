@@ -1,0 +1,15 @@
+<h2>Каталог автомобилей</h2>
+<p>Автомобили в продаже. Всего найдено: $count.</p>
+<form method="get" action="/" class="search">
+    <label for="q">Поиск по марке или модели:</label>
+    <input id="q" name="q" value="$query" placeholder="Например, Toyota">
+    <button type="submit">Найти</button>
+    <a href="/">Сбросить</a>
+</form>
+<div class="scroll">
+<table>
+    <thead><tr><th>№</th><th>Марка</th><th>Модель</th><th>Год</th><th>Цвет</th><th>Цена, руб.</th><th>Действия</th></tr></thead>
+    <tbody>$rows</tbody>
+</table>
+</div>
+<p><a class="button" href="/add">Добавить автомобиль</a></p>

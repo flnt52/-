@@ -1,0 +1,15 @@
+<h2>$heading</h2>
+$error
+<form method="post" action="$action" class="editor">
+    <label for="brand_id">Марка</label>
+    <select id="brand_id" name="brand_id" required>$options</select>
+    <label for="model">Модель</label>
+    <input id="model" name="model" value="$model" maxlength="100" required>
+    <label for="year">Год выпуска</label>
+    <input id="year" name="year" type="number" min="1900" max="2100" value="$year" required>
+    <label for="color">Цвет</label>
+    <input id="color" name="color" value="$color" maxlength="100" required>
+    <label for="price">Цена (руб.)</label>
+    <input id="price" name="price" type="number" min="1" max="1000000000000" value="$price" required>
+    <div><button type="submit">Сохранить</button> <a href="/">Отмена</a></div>
+</form>
