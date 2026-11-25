@@ -1,0 +1,2 @@
+Для базы python3 create_db.py
+Для запуска порта python3 server.py
