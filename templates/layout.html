@@ -7,12 +7,25 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <header><h1>Автосалон</h1>
-        <nav><a href="/">Каталог автомобилей</a> | <a href="/add">Добавить автомобиль</a> | <a href="/brands">Марки</a></nav>
+    <header class="site-header">
+        <div class="nav-wrap">
+            <a class="logo" href="/" aria-label="Автосалон, главная">
+                <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect width="36" height="36" rx="9" fill="#dbedff"/>
+                    <path d="M7 21l2-6 3-4h12l3 4 2 6v5h-4v-3H11v3H7v-5z" stroke="#1b5bbb" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M9 17h18M11 20h3m8 0h3" stroke="#1b5bbb" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>Автосалон <small>КАТАЛОГ</small></span>
+            </a>
+            <nav aria-label="Основная навигация">
+                <a href="/">Автомобили</a>
+                <a href="/brands">Марки</a>
+                $add_link
+            </nav>
+            <div class="nav-account">$account</div>
+        </div>
     </header>
-    <main>
-        $content
-    </main>
-    <footer>Учебный проект · Python и SQLite</footer>
+    <main class="container">$content</main>
+    <footer class="container footer"><strong>Автосалон</strong><span>Учебный проект · Python + SQLite</span></footer>
 </body>
 </html>

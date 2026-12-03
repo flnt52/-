@@ -1,0 +1,14 @@
+<section class="form-card">
+    <span class="form-icon" aria-hidden="true">◎</span>
+    <h1>Личный кабинет</h1>
+    <p class="muted">Ты успешно вошёл в аккаунт.</p>
+    <dl class="profile-details">
+        <div><dt>Логин</dt><dd>$username</dd></div>
+        <div><dt>Номер пользователя</dt><dd>$user_id</dd></div>
+        <div><dt>Дата регистрации (UTC)</dt><dd>$created</dd></div>
+    </dl>
+    <div class="actions">
+        <a class="button" href="/">В каталог</a>
+        <form method="post" action="/logout">$csrf<button class="secondary-button" type="submit">Выйти</button></form>
+    </div>
+</section>

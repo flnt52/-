@@ -1,15 +1,37 @@
-<h2>Каталог автомобилей</h2>
-<p>Автомобили в продаже. Всего найдено: $count.</p>
-<form method="get" action="/" class="search">
-    <label for="q">Поиск по марке или модели:</label>
-    <input id="q" name="q" value="$query" placeholder="Например, Toyota">
-    <button type="submit">Найти</button>
-    <a href="/">Сбросить</a>
-</form>
-<div class="scroll">
-<table>
-    <thead><tr><th>№</th><th>Марка</th><th>Модель</th><th>Год</th><th>Цвет</th><th>Цена, руб.</th><th>Действия</th></tr></thead>
-    <tbody>$rows</tbody>
-</table>
-</div>
-<p><a class="button" href="/add">Добавить автомобиль</a></p>
+<section class="hero">
+    <div>
+        <div class="eyebrow">АВТОМОБИЛИ В НАЛИЧИИ</div>
+        <h1>Найди свой автомобиль</h1>
+        <p>Каталог машин с ценами и характеристиками.</p>
+        $cta
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+        <svg viewBox="0 0 340 166" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="221" cy="79" r="73" fill="#ffffff" opacity=".06"/>
+            <path d="M41 122h270M65 136h218" stroke="#93b9ec" opacity=".35" stroke-width="2" stroke-linecap="round"/>
+            <path d="M38 104V85l19-11 38-42h107l54 40 34 8 15 15v20H38z" fill="#c5dcf5" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M92 72l23-29h39v29H92zm72-29h33l39 29h-72z" fill="#17375e" stroke="#17375e" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M39 92h21m223-6h15M81 91h171" stroke="#3976b9" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="92" cy="115" r="22" fill="#142b49" stroke="#c5dcf5" stroke-width="3"/>
+            <circle cx="92" cy="115" r="10" fill="#9ab6d5"/>
+            <circle cx="253" cy="115" r="22" fill="#142b49" stroke="#c5dcf5" stroke-width="3"/>
+            <circle cx="253" cy="115" r="10" fill="#9ab6d5"/>
+        </svg>
+    </div>
+</section>
+<section class="panel">
+    <div class="section-title"><div><h2>Каталог автомобилей</h2><p class="muted">Найдено: $count</p></div></div>
+    <form method="get" action="/" class="search">
+        <label class="sr-only" for="q">Поиск по марке или модели</label>
+        <div class="search-input"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.7"/><path d="m12 12 5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><input id="q" name="q" value="$query" placeholder="Поиск по марке или модели"></div>
+        <button type="submit">Найти</button>
+        <a class="secondary-button" href="/">Сбросить</a>
+    </form>
+    <div class="scroll">
+        <table>
+            <thead><tr><th>№</th><th>Марка</th><th>Модель</th><th>Год</th><th>Цвет</th><th>Цена</th>$action_header</tr></thead>
+            <tbody>$rows</tbody>
+        </table>
+    </div>
+    $hint
+</section>

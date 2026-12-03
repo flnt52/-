@@ -1,0 +1,17 @@
+<section class="form-card auth-card">
+    <span class="form-icon" aria-hidden="true">◎</span>
+    <h1>$heading</h1>
+    <p class="muted">$description</p>
+    $notice
+    $error
+    <form method="post" action="$action" class="editor">
+        $csrf
+        <label for="username">Логин</label>
+        <input id="username" name="username" value="$username" autocomplete="username" maxlength="30" placeholder="Например, ivan" required>
+        <label for="password">Пароль</label>
+        <input id="password" type="password" name="password" autocomplete="$autocomplete" minlength="8" maxlength="128" placeholder="Не менее 8 символов" required>
+        $confirm
+        <button class="full" type="submit">$button</button>
+    </form>
+    <p class="form-footer">$footer</p>
+</section>

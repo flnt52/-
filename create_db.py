@@ -1,4 +1,4 @@
-"""Создание базы данных SQLite из файла database.sql."""
+"""Создание или обновление базы данных SQLite."""
 from pathlib import Path
 import sqlite3
 
@@ -7,17 +7,22 @@ DB = FOLDER / 'autosalon.db'
 
 
 def create_database():
-    # Существующую базу не перезаписываем, чтобы не потерять изменения.
-    if DB.exists():
-        print('База данных уже существует:', DB.name)
-        return
+    new_database = not DB.exists()
     try:
         with sqlite3.connect(DB) as connection:
-            connection.executescript((FOLDER / 'database.sql').read_text(encoding='utf-8'))
+            if new_database:
+                connection.executescript(
+                    (FOLDER / 'database.sql').read_text(encoding='utf-8')
+                )
+            # При обновлении добавляются только новые таблицы.
+            connection.executescript(
+                (FOLDER / 'auth_schema.sql').read_text(encoding='utf-8')
+            )
     except Exception:
-        DB.unlink(missing_ok=True)
+        if new_database:
+            DB.unlink(missing_ok=True)
         raise
-    print('Создана база данных:', DB.name)
+    print('База данных готова:', DB.name)
 
 
 if __name__ == '__main__':
